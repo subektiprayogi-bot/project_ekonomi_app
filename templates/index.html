@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Upload Data Ekonomi atau Laporan</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="fileUpload" class="form-label">Pilih file (.csv atau .txt)</label>
+                <input class="form-control" type="file" id="fileUpload" name="file" required>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-upload"></i> Upload
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if preview %}
+<hr>
+<h4>Preview Data</h4>
+<div class="table-responsive">
+    {{ preview | safe }}
+</div>
+<a href="/dashboard" class="btn btn-primary mt-3">Lihat Dashboard</a>
+{% endif %}
+{% endblock %}
